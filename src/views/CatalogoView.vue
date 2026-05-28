@@ -1,9 +1,12 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import axios from 'axios'
+import { useCarritoStore } from '@/stores/carrito'
+
 
 const productos = ref([])
 const busqueda = ref('')
+const carrito = useCarritoStore()
 
 const productosFiltrados = computed(() =>
   productos.value.filter(p =>
@@ -40,6 +43,14 @@ onMounted(async () => {
         <h3>{{ producto.nombre }}</h3>
         <p class="descripcion">{{ producto.descripcion }}</p>
         <p class="precio">${{ producto.precio }}</p>
+        <button @click="carrito.agregar(producto)" class="btn-primary">
+  <template v-if="carrito.cantidadDeProducto(producto.id) > 0">
+    En carrito ({{ carrito.cantidadDeProducto(producto.id) }})
+  </template>
+  <template v-else>
+    Agregar al carrito
+  </template>
+</button>
         <router-link :to="`/catalogo/${producto.id}`" class="btn-primary">Ver Detalles</router-link>
       </div>
     </div>

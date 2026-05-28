@@ -22,6 +22,11 @@ const routes = [
     path: '/login', 
     component: () => import('@/views/LoginView.vue') 
   },
+  { 
+  path: '/carrito',      
+  name: 'carrito',
+  component: () => import('@/views/CartView.vue') 
+},
 
   // --- Rutas Privadas (Panel Admin) ---
   {
